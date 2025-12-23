@@ -179,7 +179,7 @@ const Features = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gradient-to-r from-secondary to-[#2A3F6E]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -218,52 +218,52 @@ const Features = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-secondary via-[#1B2A4E] to-[#142039]">
+      <section className="py-20 bg-gradient-to-r from-secondary to-[#2A3F6E]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center"
+            className="bg-gradient-to-br from-primary via-goldHover to-primary rounded-3xl p-8 lg:p-12 text-center shadow-2xl border-2 border-goldHover"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold text-navyText mb-12">
               Why Choose Rasoi रूम?
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border-2 border-white/20 hover:border-primary transition-all duration-300"
+                className="bg-white p-8 rounded-2xl border-2 border-white/20 hover:border-primary transition-all duration-300"
               >
                 <div className="w-16 h-16 bg-gradient-to-br from-primary to-goldHover rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <span className="material-symbols-outlined text-white text-3xl">rocket_launch</span>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">Easy to Use</h3>
-                <p className="text-gray-300">
+                <h3 className="text-xl font-bold text-secondary mb-3">Easy to Use</h3>
+                <p className="text-lightText">
                   Intuitive interface that your staff will love. No technical knowledge required.
                 </p>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border-2 border-white/20 hover:border-primary transition-all duration-300"
+                className="bg-white p-8 rounded-2xl border-2 border-white/20 hover:border-primary transition-all duration-300"
               >
                 <div className="w-16 h-16 bg-gradient-to-br from-primary to-goldHover rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <span className="material-symbols-outlined text-white text-3xl">payments</span>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">Affordable Pricing</h3>
-                <p className="text-gray-300">
+                <h3 className="text-xl font-bold text-secondary mb-3">Affordable Pricing</h3>
+                <p className="text-lightText">
                   Flexible plans that fit your budget. No hidden costs or setup fees.
                 </p>
               </motion.div>
               <motion.div
                 whileHover={{ scale: 1.05 }}
-                className="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border-2 border-white/20 hover:border-primary transition-all duration-300"
+                className="bg-white p-8 rounded-2xl border-2 border-white/20 hover:border-primary transition-all duration-300"
               >
                 <div className="w-16 h-16 bg-gradient-to-br from-primary to-goldHover rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <span className="material-symbols-outlined text-white text-3xl">support_agent</span>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">24/7 Support</h3>
-                <p className="text-gray-300">
+                <h3 className="text-xl font-bold text-secondary mb-3">24/7 Support</h3>
+                <p className="text-lightText">
                   Round-the-clock support in your language whenever you need help.
                 </p>
               </motion.div>

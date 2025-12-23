@@ -337,7 +337,7 @@ const Contact = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => alert('Redirecting to Hotel Login...')}
-              className="px-10 py-4 bg-white text-primary font-bold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center space-x-2 mx-auto"
+              className="px-10 py-4 bg-white text-primary font-bold rounded-xl shadow-2xl hover:shadow-3xl hover:bg-gradient-to-br hover:from-yellow-400 hover:to-yellow-600 hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 mx-auto border border-primary hover:border-yellow-400"
             >
               <span className="material-symbols-outlined">rocket_launch</span>
               <span>Start Your Free Trial</span>

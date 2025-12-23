@@ -105,7 +105,7 @@ const Pricing = () => {
                 onClick={() => setBillingCycle('monthly')}
                 className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 ${
                   billingCycle === 'monthly'
-                    ? 'bg-gradient-to-r from-primary to-goldHover text-navyText shadow-lg'
+                    ? 'bg-[#F5C16C] text-[#0A1F44]'
                     : 'text-lightText hover:text-secondary'
                 }`}
               >
@@ -115,19 +115,19 @@ const Pricing = () => {
                 onClick={() => setBillingCycle('yearly')}
                 className={`px-6 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center space-x-2 ${
                   billingCycle === 'yearly'
-                    ? 'bg-gradient-to-r from-primary to-goldHover text-navyText shadow-lg'
+                    ? 'bg-[#F5C16C] text-[#0A1F44]'
                     : 'text-lightText hover:text-secondary'
                 }`}
               >
                 <span>Yearly</span>
-                <span className="ml-2 text-xs bg-green-500 text-white px-2 py-0.5 rounded-full">
+                <span className="ml-2 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
                   Save 17%
                 </span>
               </button>
             </motion.div>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto items-stretch">
             {plans.map((plan, index) => (
               <motion.div
                 key={index}
@@ -135,21 +135,21 @@ const Pricing = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                 whileHover={{ y: -10 }}
-                className={`relative bg-white rounded-2xl shadow-xl border-2 transition-all duration-300 overflow-hidden ${
+                className={`relative bg-white rounded-2xl transition-all duration-300 overflow-hidden hover:-translate-y-1 hover:shadow-lg ${
                   plan.popular
-                    ? 'border-primary scale-105 md:scale-110'
-                    : 'border-accent hover:border-primary'
+                    ? 'border-[#F5C16C] scale-105 shadow-xl'
+                    : 'border-accent hover:border-primary shadow-xl'
                 }`}
               >
                 {plan.popular && (
                   <div className="absolute top-0 right-0 bg-gradient-to-r from-primary to-goldHover text-navyText px-4 py-1 text-xs font-bold rounded-bl-lg">
-                    BEST VALUE
+                    MOST POPULAR
                   </div>
                 )}
 
                 <div className={`h-2 bg-gradient-to-r ${plan.color}`} />
 
-                <div className="p-8">
+                <div className="p-8 flex flex-col">
                   <div className={`w-16 h-16 bg-gradient-to-br ${plan.color} rounded-xl flex items-center justify-center mb-4 shadow-lg`}>
                     <span className="material-symbols-outlined text-white text-3xl">{plan.icon}</span>
                   </div>
@@ -158,10 +158,10 @@ const Pricing = () => {
 
                   <div className="mb-6">
                     <div className="flex items-end mb-2">
-                      <span className="text-5xl font-bold text-secondary">
+                      <span className="text-4xl font-bold text-secondary">
                         {billingCycle === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice}
                       </span>
-                      <span className="text-lightText ml-2 mb-2">
+                      <span className="text-sm text-gray-400 ml-2 mb-2">
                         /{billingCycle === 'monthly' ? 'month' : 'year'}
                       </span>
                     </div>
@@ -177,21 +177,23 @@ const Pricing = () => {
                     {plan.features.map((feature, idx) => (
                       <div key={idx} className="flex items-start space-x-3">
                         <div className="w-5 h-5 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <span className="material-symbols-outlined text-primary text-xs">check</span>
+                          <span className="material-symbols-outlined text-[#F5C16C] text-xs">check</span>
                         </div>
-                        <span className="text-secondary">{feature}</span>
+                        <span className="text-gray-600 leading-relaxed">{feature}</span>
                       </div>
                     ))}
                   </div>
+
+                  <p className={`text-xs text-gray-400 ${plan.name === 'Starter' ? 'mb-8' : 'mb-4'}`}>No setup fees • Cancel anytime • 30-day money-back guarantee</p>
 
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={handleLoginHotel}
-                    className={`w-full py-3 rounded-xl font-bold transition-all duration-300 flex items-center justify-center space-x-2 ${
+                    className={`w-full py-3 rounded-xl font-bold transition-all duration-300 flex items-center justify-center space-x-2 mt-auto hover:bg-gradient-to-r hover:from-primary hover:to-goldHover hover:text-navyText ${
                       plan.popular
-                        ? 'bg-gradient-to-r from-primary to-goldHover text-navyText shadow-lg hover:shadow-xl'
-                        : 'bg-muted text-secondary hover:bg-accent'
+                        ? 'bg-[#F5C16C] text-[#0A1F44]'
+                        : 'border border-gray-300'
                     }`}
                   >
                     <span className="material-symbols-outlined">rocket_launch</span>
@@ -308,7 +310,7 @@ const Pricing = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-secondary via-[#1B2A4E] to-[#142039]">
+      <section className="py-20 bg-gradient-to-r from-primary to-goldHover">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -316,10 +318,10 @@ const Pricing = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-navyText mb-6">
               Still Have Questions?
             </h2>
-            <p className="text-xl text-gray-300 mb-10">
+            <p className="text-xl text-secondary mb-10">
               Our team is here to help you choose the right plan for your business
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -327,7 +329,7 @@ const Pricing = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleLoginHotel}
-                className="px-8 py-4 bg-gradient-to-r from-primary to-goldHover text-navyText font-bold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center space-x-2"
+                className="px-8 py-4 bg-white text-primary font-bold rounded-xl shadow-2xl hover:shadow-3xl hover:bg-gradient-to-br hover:from-yellow-400 hover:to-yellow-600 hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 border border-primary hover:border-yellow-400"
               >
                 <span className="material-symbols-outlined">play_circle</span>
                 <span>Start Free Trial</span>
@@ -336,7 +338,7 @@ const Pricing = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => window.location.href = '/contact'}
-                className="px-8 py-4 bg-transparent border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-navyText transition-all duration-300 flex items-center justify-center space-x-2"
+                className="px-8 py-4 bg-white text-primary font-bold rounded-xl shadow-2xl hover:shadow-3xl hover:bg-gradient-to-br hover:from-yellow-400 hover:to-yellow-600 hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 border border-primary hover:border-yellow-400"
               >
                 <span className="material-symbols-outlined">support_agent</span>
                 <span>Talk to Sales</span>

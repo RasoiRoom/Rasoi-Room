@@ -35,9 +35,9 @@ const Home = () => {
 
   const stats = [
     { number: '500+', label: 'Happy Clients' },
-    { number: '1M+', label: 'Transactions' },
-    { number: '99.9%', label: 'Uptime' },
-    { number: '24/7', label: 'Support' },
+    { number: '1M+', label: 'Transactions Processed' },
+    { number: '99.9%', label: 'Uptime Guarantee' },
+    { number: '24/7', label: 'Customer Support' },
   ];
 
   return (
@@ -133,7 +133,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gradient-to-br from-accent via-white to-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -158,10 +158,10 @@ const Home = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="bg-white p-8 rounded-2xl border-2 border-accent hover:border-primary hover:shadow-2xl transition-all duration-300 group"
+                whileHover={{ y: -15 }}
+                className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl border border-accent hover:border-primary shadow-lg hover:shadow-2xl transition-all duration-300 group"
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-primary to-goldHover rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-blue-600 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                   <span className="material-symbols-outlined text-white text-3xl">{feature.icon}</span>
                 </div>
                 <h3 className="text-xl font-bold text-secondary mb-3">{feature.title}</h3>
@@ -172,7 +172,7 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-primary via-goldHover to-primary">
+      <section className="py-20 bg-gradient-to-br from-accent via-white to-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -181,7 +181,7 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navyText mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-secondary mb-4">
               Trusted by Businesses Across India
             </h2>
           </motion.div>
@@ -194,19 +194,20 @@ const Home = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20"
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="text-center bg-white/90 backdrop-blur-sm rounded-2xl p-8 border border-accent cursor-pointer transition-all duration-300 shadow-lg hover:shadow-xl"
               >
-                <div className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-2">
+                <div className="text-5xl sm:text-6xl lg:text-7xl font-bold text-secondary mb-2">
                   {stat.number}
                 </div>
-                <div className="text-navyText/80 font-medium">{stat.label}</div>
+                <div className="text-lightText text-xs font-medium uppercase tracking-wide">{stat.label}</div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-secondary via-[#1B2A4E] to-[#142039]">
+      <section className="py-20 bg-gradient-to-r from-primary to-goldHover">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -214,18 +215,18 @@ const Home = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-navyText mb-6">
               Ready to Transform Your Business?
             </h2>
-            <p className="text-xl text-gray-300 mb-10">
+            <p className="text-xl text-gray-600 mb-10">
               Join hundreds of hotels and restaurants using Rasoi रूम every day
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={handleLoginHotel}
-                className="px-8 py-4 bg-gradient-to-r from-primary to-goldHover text-navyText font-bold rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center space-x-2"
+                className="px-8 py-4 bg-yellow-400 text-navyText font-bold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center space-x-2"
               >
                 <span className="material-symbols-outlined">rocket_launch</span>
                 <span>Get Started Today</span>
@@ -234,7 +235,7 @@ const Home = () => {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-transparent border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary hover:text-navyText transition-all duration-300 flex items-center justify-center space-x-2"
+                  className="px-8 py-4 bg-transparent border-2 border-navyText text-navyText font-bold rounded-xl hover:bg-navyText hover:text-white transition-all duration-300 flex items-center justify-center space-x-2"
                 >
                   <span className="material-symbols-outlined">support_agent</span>
                   <span>Contact Sales</span>

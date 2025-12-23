@@ -90,31 +90,31 @@ const About = () => {
               <div className="grid grid-cols-2 gap-6">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-primary to-goldHover p-6 rounded-2xl text-center shadow-xl"
+                  className="bg-[#E8C37A] p-6 rounded-xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition"
                 >
-                  <div className="text-4xl font-bold mb-2 text-navyText">500+</div>
-                  <div className="text-navyText/80">Active Users</div>
+                  <div className="text-4xl font-bold mb-2 text-[#0A1F44]">500+</div>
+                  <div className="text-[#0A1F44]/80">Active Users</div>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-secondary to-[#2A3F6E] p-6 rounded-2xl text-center shadow-xl"
+                  className="bg-[#1E3A8A] p-6 rounded-xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition"
                 >
-                  <div className="text-4xl font-bold mb-2 text-white">50+</div>
-                  <div className="text-gray-200">Cities</div>
+                  <div className="text-4xl font-bold mb-2 text-[#FFFFFF]">50+</div>
+                  <div className="text-[#FFFFFF]/80">Cities</div>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-green-600 to-emerald-700 p-6 rounded-2xl text-center shadow-xl"
+                  className="bg-[#16A34A] p-6 rounded-xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition"
                 >
-                  <div className="text-4xl font-bold mb-2 text-white">24/7</div>
-                  <div className="text-gray-200">Support</div>
+                  <div className="text-4xl font-bold mb-2 text-[#FFFFFF]">24/7</div>
+                  <div className="text-[#FFFFFF]/80">Support</div>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="bg-gradient-to-br from-purple-600 to-pink-600 p-6 rounded-2xl text-center shadow-xl"
+                  className="bg-[#7C3AED] p-6 rounded-xl text-center shadow-md hover:shadow-xl hover:-translate-y-1 transition"
                 >
-                  <div className="text-4xl font-bold mb-2 text-white">99.9%</div>
-                  <div className="text-gray-200">Uptime</div>
+                  <div className="text-4xl font-bold mb-2 text-[#FFFFFF]">99.9%</div>
+                  <div className="text-[#FFFFFF]/80">Uptime</div>
                 </motion.div>
               </div>
             </div>
@@ -161,7 +161,7 @@ const About = () => {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-muted to-white">
+      <section className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -170,57 +170,68 @@ const About = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-secondary mb-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0A1F44] mb-4">
               Our Journey
             </h2>
-            <p className="text-lg text-lightText max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               From a small startup to serving hundreds of businesses
             </p>
           </motion.div>
 
           <div className="relative">
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-primary via-secondary to-primary hidden lg:block" />
+            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-[#0A1F44] hidden lg:block top-0" />
 
             <div className="space-y-12">
               {milestones.map((milestone, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6 }}
-                  viewport={{ once: true }}
-                  className={`flex flex-col lg:flex-row gap-8 items-center ${
-                    index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  }`}
-                >
-                  <div className="flex-1 lg:text-right lg:pr-12">
+                <div key={index} className="relative flex flex-col lg:flex-row gap-8 items-stretch">
+                  <motion.div
+                    initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className={`flex-1 ${index % 2 === 0 ? 'lg:pr-8' : 'hidden'}`}
+                  >
                     {index % 2 === 0 && (
-                      <div className="bg-white p-6 rounded-2xl shadow-xl border-2 border-accent hover:border-primary transition-all duration-300">
-                        <div className="text-4xl font-bold text-primary mb-2">{milestone.year}</div>
-                        <h3 className="text-2xl font-bold text-secondary mb-2">{milestone.title}</h3>
-                        <p className="text-lightText">{milestone.description}</p>
-                      </div>
+                      <motion.div
+                        whileHover={{ y: -5, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' }}
+                        className="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-all duration-300 text-right h-full"
+                      >
+                        <div className="text-5xl font-bold text-[#F5C16C] mb-2">{milestone.year}</div>
+                        <h3 className="text-2xl font-bold text-[#0A1F44] mb-2">{milestone.title}</h3>
+                        <p className="text-[#4B5563] leading-relaxed">{milestone.description}</p>
+                      </motion.div>
                     )}
+                  </motion.div>
+
+                  <div className="hidden lg:flex flex-col items-center justify-start">
+                    <div className="w-10 h-10 bg-[#F5C16C] rounded-full border-4 border-white shadow-lg z-10" />
                   </div>
 
-                  <div className="hidden lg:block w-8 h-8 bg-gradient-to-br from-primary to-goldHover rounded-full border-4 border-white shadow-xl z-10" />
-
-                  <div className="flex-1 lg:pl-12">
-                    {index % 2 !== 0 && (
-                      <div className="bg-white p-6 rounded-2xl shadow-xl border-2 border-accent hover:border-primary transition-all duration-300">
-                        <div className="text-4xl font-bold text-primary mb-2">{milestone.year}</div>
-                        <h3 className="text-2xl font-bold text-secondary mb-2">{milestone.title}</h3>
-                        <p className="text-lightText">{milestone.description}</p>
-                      </div>
+                  <motion.div
+                    initial={{ opacity: 0, x: index % 2 === 0 ? 50 : -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                    className={`flex-1 ${index % 2 === 1 ? 'lg:pl-8' : 'hidden'}`}
+                  >
+                    {index % 2 === 1 && (
+                      <motion.div
+                        whileHover={{ y: -5, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' }}
+                        className="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-all duration-300 text-left h-full"
+                      >
+                        <div className="text-5xl font-bold text-[#F5C16C] mb-2">{milestone.year}</div>
+                        <h3 className="text-2xl font-bold text-[#0A1F44] mb-2">{milestone.title}</h3>
+                        <p className="text-[#4B5563] leading-relaxed">{milestone.description}</p>
+                      </motion.div>
                     )}
-                  </div>
+                  </motion.div>
 
-                  <div className="lg:hidden bg-white p-6 rounded-2xl shadow-xl border-2 border-accent hover:border-primary transition-all duration-300 w-full">
-                    <div className="text-4xl font-bold text-primary mb-2">{milestone.year}</div>
-                    <h3 className="text-2xl font-bold text-secondary mb-2">{milestone.title}</h3>
-                    <p className="text-lightText">{milestone.description}</p>
+                  <div className="lg:hidden bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-all duration-300 w-full text-left">
+                    <div className="text-5xl font-bold text-[#F5C16C] mb-2">{milestone.year}</div>
+                    <h3 className="text-2xl font-bold text-[#0A1F44] mb-2">{milestone.title}</h3>
+                    <p className="text-[#4B5563] leading-relaxed">{milestone.description}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -245,7 +256,7 @@ const About = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => alert('Redirecting to Hotel Login...')}
-              className="px-10 py-4 bg-white text-primary font-bold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 flex items-center justify-center space-x-2 mx-auto"
+              className="px-10 py-4 bg-white text-primary font-bold rounded-xl shadow-2xl hover:shadow-3xl hover:bg-gradient-to-br hover:from-yellow-400 hover:to-yellow-600 hover:text-white transition-all duration-300 flex items-center justify-center space-x-2 mx-auto border border-primary hover:border-yellow-400"
             >
               <span className="material-symbols-outlined">rocket_launch</span>
               <span>Get Started Today</span>
